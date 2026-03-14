@@ -1,0 +1,166 @@
+{
+  "devices": {
+    "robot-1": {
+      "_info": {
+        "name": "Łazik 1",
+        "type": "mobile_robot",
+        "description": "Łazik mobilny z silnikami DC"
+      },
+      "motors": {
+        "left": {
+          "forward_pin": 23,
+          "backward_pin": 19,
+          "state": "stop",
+          "label": "Silnik lewy"
+        },
+        "right": {
+          "forward_pin": 18,
+          "backward_pin": 5,
+          "state": "stop",
+          "label": "Silnik prawy"
+        }
+      },
+      "leds": {
+        "2": {
+          "state": false,
+          "label": "LED przedni"
+        },
+        "13": {
+          "state": false,
+          "label": "LED tylny"
+        }
+      },
+      "status": {
+        "online": true,
+        "battery": 100,
+        "last_seen": "2025-11-07T16:00:00Z"
+      }
+    },
+
+    "robot-2": {
+      "_info": {
+        "name": "Łazik 2",
+        "type": "mobile_robot",
+        "description": "Drugi łazik z silnikami DC"
+      },
+      "motors": {
+        "left": {
+          "forward_pin": 23,
+          "backward_pin": 19,
+          "state": "stop",
+          "label": "Silnik lewy"
+        },
+        "right": {
+          "forward_pin": 18,
+          "backward_pin": 5,
+          "state": "stop",
+          "label": "Silnik prawy"
+        }
+      },
+      "leds": {
+        "2": {
+          "state": false,
+          "label": "LED przedni"
+        },
+        "13": {
+          "state": false,
+          "label": "LED tylny"
+        }
+      },
+      "status": {
+        "online": true,
+        "battery": 85,
+        "last_seen": "2025-11-07T16:00:00Z"
+      }
+    },
+
+    "robot-arm": {
+      "_info": {
+        "name": "Robot Arm",
+        "type": "robotic_arm",
+        "description": "Ramię robotyczne 6DOF z chwytakiem"
+      },
+      "servos": {
+        "1": {
+          "pin": 25,
+          "channel": 0,
+          "angle": 90,
+          "min_angle": 0,
+          "max_angle": 180,
+          "label": "Base - Obrót podstawy"
+        },
+        "2": {
+          "pin": 26,
+          "channel": 1,
+          "angle": 90,
+          "min_angle": 0,
+          "max_angle": 180,
+          "label": "Shoulder - Ramię góra/dół"
+        },
+        "3": {
+          "pin": 27,
+          "channel": 2,
+          "angle": 90,
+          "min_angle": 0,
+          "max_angle": 180,
+          "label": "Elbow - Łokieć"
+        },
+        "4": {
+          "pin": 32,
+          "channel": 3,
+          "angle": 90,
+          "min_angle": 0,
+          "max_angle": 180,
+          "label": "Wrist Roll - Obrót nadgarstka"
+        },
+        "5": {
+          "pin": 33,
+          "channel": 4,
+          "angle": 90,
+          "min_angle": 0,
+          "max_angle": 180,
+          "label": "Wrist Pitch - Nadgarstek góra/dół"
+        },
+        "6": {
+          "pin": 14,
+          "channel": 5,
+          "angle": 90,
+          "min_angle": 20,
+          "max_angle": 120,
+          "label": "Gripper - Chwytacz (20=otwarty, 120=zamknięty)"
+        }
+      },
+      "positions": {
+        "current": "home",
+        "available": {
+          "home": "Pozycja początkowa (wszystko 90°)",
+          "rest": "Pozycja spoczynkowa (ramię opuszczone)",
+          "pick": "Pozycja do podnoszenia przedmiotów",
+          "place": "Pozycja do odkładania przedmiotów",
+          "wave": "Machanie (demonstracja)",
+          "stretch": "Wyciągnięte ramię",
+          "grab": "Złap przedmiot (zamknij gripper)",
+          "release": "Wypuść przedmiot (otwórz gripper)"
+        }
+      },
+      "status": {
+        "online": true,
+        "battery": 95,
+        "last_seen": "2025-11-07T16:00:00Z",
+        "gripper_state": "open"
+      }
+    }
+
+  },
+
+  "groups": {
+    "all_robots": {
+      "members": ["robot-1", "robot-2", "robot-arm"],
+      "description": "Wszystkie roboty"
+    },
+    "mobile_robots": {
+      "members": ["robot-1", "robot-2"],
+      "description": "Łaziki mobilne"
+    }
+  }
+}

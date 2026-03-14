@@ -1,0 +1,17 @@
+{
+  "devices": {
+    "robot-1": {
+      "leds": {
+        "2": true,
+        "13": false
+      },
+      "motors": {
+        "left": "stop",
+        "right": "stop"
+      },
+      "status": {
+        "online": true
+      }
+    }
+  }
+}

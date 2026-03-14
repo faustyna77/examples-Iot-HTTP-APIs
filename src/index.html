@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Magic Lamp – Sterowanie</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    // ===== IMPORTY FIREBASE =====
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+    // ===== KONFIGURACJA FIREBASE =====
+    const firebaseConfig = {
+      apiKey: "AIzaSyB0CTBFckOmEo5eonwpzLxwvDWbfLoIFio",
+      authDomain: "iot-project-f8a24.firebaseapp.com",
+      databaseURL: "https://iot-project-f8a24-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "iot-project-f8a24",
+      storageBucket: "iot-project-f8a24.appspot.com",
+      messagingSenderId: "1047407950398",
+      appId: "1:1047407950398:web:c210f125b374208a642f6f"
+    };
+
+    // ===== INIT =====
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const gpio1Ref = ref(db, "device1/gpio1");
+    const gpio2Ref = ref(db, "device1/gpio2");
+
+    // ===== FUNKCJE =====
+    window.setGPIO1 = (state) => {
+      set(gpio1Ref, state);
+    };
+
+    window.setGPIO2 = (state) => {
+      set(gpio2Ref, state);
+    };
+
+    // ===== NASŁUCH ZMIAN (SYNC Z ESP32) =====
+    onValue(gpio1Ref, (snapshot) => {
+      const state = snapshot.val();
+      document.getElementById("gpio1-status").innerText = state ? "WŁĄCZONA" : "WYŁĄCZONA";
+      document.getElementById("gpio1").checked = state;
+    });
+
+    onValue(gpio2Ref, (snapshot) => {
+      const state = snapshot.val();
+      document.getElementById("gpio2-status").innerText = state ? "WŁĄCZONA" : "WYŁĄCZONA";
+      document.getElementById("gpio2").checked = state;
+    });
+  </script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .panel {
+      background: #222;
+      padding: 30px;
+      border-radius: 12px;
+      width: 300px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-size: 16px;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.5);
+    }
+
+    .status {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="panel">
+    <h1>💡 Magic Lamp</h1>
+
+    <div class="item">
+      <div>
+        <label for="gpio1">Lampka 1</label>
+        <div class="status" id="gpio1-status">---</div>
+      </div>
+      <input type="checkbox" id="gpio1" onchange="setGPIO1(this.checked)">
+    </div>
+
+    <div class="item">
+      <div>
+        <label for="gpio2">Lampka 2</label>
+        <div class="status" id="gpio2-status">---</div>
+      </div>
+      <input type="checkbox" id="gpio2" onchange="setGPIO2(this.checked)">
+    </div>
+  </div>
+</body>
+</html>
